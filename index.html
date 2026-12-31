@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gatas Online</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d12;color:white;font-family:Arial,sans-serif}
+header{background:#08070a;padding:22px;text-align:center;border-bottom:2px solid #ed1685}
+.logo{font-size:30px;font-weight:bold;color:#ff2999}
+header p{color:#ddd;margin:8px 0}
+main{padding:20px;max-width:950px;margin:auto}
+h2{color:#ff2999}
+.aviso{background:#241321;padding:16px;border-radius:12px;text-align:center}
+button{background:#ed1685;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;margin:5px}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #555;background:#211d24;color:white}
+.secao{background:#1b171e;padding:18px;border-radius:12px;margin-top:20px}
+.plano{border:1px solid #ed1685;border-radius:10px;padding:15px;margin:12px 0}
+.preco{font-size:24px;color:#ff2999;font-weight:bold}
+footer{text-align:center;padding:25px;color:#aaa;font-size:13px}
+a{color:#ff72bd}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GATAS ONLINE</div>
+<p>Conectando pessoas com respeito e segurança</p>
+</header>
+
+<main>
+<div class="aviso">
+<h2>🔞 Acesso exclusivo para maiores de 18 anos</h2>
+<p>Este espaço é destinado exclusivamente a adultos.
+Não é permitido cadastro de menores de idade.</p>
+<button onclick="document.getElementById('conteudo').style.display='block';this.parentElement.style.display='none'">TENHO 18 ANOS OU MAIS</button>
+</div>
+
+<div id="conteudo" style="display:none">
+<section class="secao">
+<h2>Encontre anúncios</h2>
+<p>Pesquise por cidade:</p>
+<input type="text" placeholder="Digite sua cidade">
+<button onclick="alert('A busca será ativada na próxima etapa.')">PESQUISAR</button>
+</section>
+
+<section class="secao">
+<h2>Divulgue seu perfil</h2>
+<p>Cadastre-se para conhecer nossos planos de divulgação.</p>
+<input placeholder="Seu nome">
+<input type="email" placeholder="Seu e-mail">
+<input placeholder="Sua cidade">
+<p>Escolha seu plano:</p>
+<div class="plano">
+<h3>Plano Básico</h3>
+<div class="preco">R$ 29,90</div>
+<p>Divulgação por 30 dias.</p>
+</div>
+<div class="plano">
+<h3>Plano Premium</h3>
+<div class="preco">R$ 49,90</div>
+<p>Divulgação por 30 dias.</p>
+</div>
+<p>O cadastro e o pagamento serão implementados após a configuração segura do sistema.</p>
+</section>
+
+<section class="secao">
+<h2>Regras e segurança</h2>
+<p>• Somente maiores de 18 anos.</p>
+<p>• Proibidos anúncios envolvendo menores, exploração ou tráfico de pessoas.</p>
+<p>• Todos os anúncios passam por análise antes da publicação.</p>
+<p>• Denúncias serão analisadas pela administração.</p>
+</section>
+</div>
+</main>
+
+<footer>
+Gatas Online © 2026<br>
+Respeito, privacidade e segurança.
+</footer>
+</body>
+</html>
