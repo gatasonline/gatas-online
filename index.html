@@ -48,10 +48,18 @@ Não é permitido cadastro de menores de idade.</p>
 <section class="secao">
 <h2>Divulgue seu perfil</h2>
 <p>Cadastre-se para conhecer nossos planos de divulgação.</p>
-<input placeholder="Seu nome">
-<input type="email" placeholder="Seu e-mail">
+<form id="formCadastro">
+<input type="text" id="nomeCadastro" placeholder="Seu nome" required>
+<input type="email" id="emailCadastro" placeholder="Seu e-mail" required>
 <input placeholder="Sua cidade">
+<input type="password" id="senhaCadastro" placeholder="Crie sua senha" minlength="8" required>
+<input type="tel" id="whatsappCadastro" placeholder="Seu WhatsApp" required>
 <p>Escolha seu plano:</p>
+<select id="planoCadastro" required>
+  <option value="">Selecione seu plano</option>
+  <option value="basico">Básico - R$ 29,90</option>
+  <option value="premium">Premium - R$ 49,90</option>
+</select>
 <div class="plano">
 <h3>Plano Básico</h3>
 <div class="preco">R$ 29,90</div>
@@ -62,6 +70,8 @@ Não é permitido cadastro de menores de idade.</p>
 <div class="preco">R$ 49,90</div>
 <p>Divulgação por 30 dias.</p>
 </div>
+<button type="submit">Criar minha conta</button>
+</form>
 <p>O cadastro e o pagamento serão implementados após a configuração segura do sistema.</p>
 </section>
 
