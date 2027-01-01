@@ -160,6 +160,7 @@ document.getElementById('formLogin').addEventListener('submit', async function(e
     alert(error.message);
   } else {
     alert('Login realizado com sucesso!');
+alert(document.getElementById('painelAnunciante') ? 'Painel encontrado!' : 'Painel não encontrado!');
 document.getElementById('painelAnunciante').style.display = 'block';
 document.getElementById('painelAnunciante').scrollIntoView(); 
   }
