@@ -187,6 +187,33 @@ document.getElementById('novoAnuncio').addEventListener('click', function() {
   document.getElementById('formularioAnuncio').style.display = 'block';
   document.getElementById('formularioAnuncio').scrollIntoView();
 });
+document.getElementById('salvarAnuncio').addEventListener('click', async function() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    alert('Faça login novamente.');
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('Anunciante gatas on')
+    .insert({
+      user_id: user.id,
+      'Título': document.getElementById('tituloAnuncio').value,
+      'Descrição': document.getElementById('descricaoAnuncio').value,
+      'Cidade': document.getElementById('cidadeAnuncio').value,
+      'Wattsapp': document.getElementById('whatsappAnuncio').value,
+      'Fotos': '',
+      'Planos': 'Básico',
+      'Status': 'Pendente'
+    });
+
+  if (error) {
+    alert('Erro ao salvar: ' + error.message);
+  } else {
+    alert('Anúncio salvo com sucesso!');
+  }
+});
 </script>
 </body>
 </html>
