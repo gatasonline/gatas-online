@@ -72,6 +72,13 @@ Não é permitido cadastro de menores de idade.</p>
 </div>
 <button type="submit">Criar minha conta</button>
 </form>
+<h2>Já tem uma conta?</h2>
+
+<form id="formLogin">
+  <input type="email" id="emailLogin" placeholder="Seu e-mail" required>
+  <input type="password" id="senhaLogin" placeholder="Sua senha" required>
+  <button type="submit">Entrar na minha conta</button>
+</form>
 <p>O cadastro e o pagamento serão implementados após a configuração segura do sistema.</p>
 </section>
 
@@ -126,6 +133,23 @@ Respeito, privacidade e segurança.
     alert(error.message);
   } else {
     alert('Cadastro realizado! Confira seu e-mail para confirmar a conta.');
+  }
+});
+document.getElementById('formLogin').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('emailLogin').value;
+  const senha = document.getElementById('senhaLogin').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: senha
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Login realizado com sucesso!');
   }
 });
 </script>
