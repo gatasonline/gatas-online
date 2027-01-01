@@ -98,10 +98,36 @@ Respeito, privacidade e segurança.
   const supabaseClient = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
-  );
+  ); 
 </script>
 <script>
-  console.log('Conexão com Supabase carregada!');
+ document.getElementById('formCadastro').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById('nomeCadastro').value;
+  const email = document.getElementById('emailCadastro').value;
+  const cidade = document.getElementById('cidadeCadastro').value;
+  const whatsapp = document.getElementById('whatsappCadastro').value;
+  const senha = document.getElementById('senhaCadastro').value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: senha,
+    options: {
+      data: {
+        nome: nome,
+        cidade: cidade,
+        whatsapp: whatsapp
+      }
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Cadastro realizado! Confira seu e-mail para confirmar a conta.');
+  }
+});
 </script>
 </body>
 </html>
