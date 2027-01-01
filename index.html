@@ -90,6 +90,15 @@ Não é permitido cadastro de menores de idade.</p>
 <p>• Todos os anúncios passam por análise antes da publicação.</p>
 <p>• Denúncias serão analisadas pela administração.</p>
 </section>
+<section class="secao" id="painelAnunciante" style="display: none;">
+  <h2>Painel do Anunciante</h2>
+
+  <p>Bem-vindo à sua área de anunciante!</p>
+
+  <button type="button" id="novoAnuncio">
+    Criar meu anúncio
+  </button>
+</section>
 </div>
 </main>
 
@@ -151,6 +160,8 @@ document.getElementById('formLogin').addEventListener('submit', async function(e
     alert(error.message);
   } else {
     alert('Login realizado com sucesso!');
+document.getElementById('painelAnunciante').style.display = 'block';
+document.getElementById('painelAnunciante').scrollIntoView(); 
   }
 });
 </script>
