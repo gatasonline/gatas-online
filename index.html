@@ -250,7 +250,7 @@ console.log('Anúncios encontrados:', data);
     console.log(error);
     return;
   }
-alert('Quantidade de anúncios: ' + data.length);
+alert('Anúncios recebidos: ' + data.map(a => a.Nome).join(', '));
 alert('Erro: ' + (error ? error.message : 'Nenhum'));
 
   if (!data || data.length === 0) {
