@@ -220,10 +220,10 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
     .insert({
       'Nome': document.getElementById('tituloAnuncio').value,
       'Email': user.email,
-      wattsapp: document.getElementById('whatsappAnuncio').value,
+      'Wattsapp': document.getElementById('whatsappAnuncio').value,
       'Cidade': document.getElementById('cidadeAnuncio').value,
-      plano: 'Básico',
-      status: 'Pendente',
+      'Plano': 'Básico',
+      'Status': 'Pendente',
       Anunciante_id: anunciante.id,
       user_id: user.id
     });
