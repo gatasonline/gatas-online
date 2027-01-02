@@ -251,6 +251,7 @@ console.log('Anúncios encontrados:', data);
     return;
   }
 alert('Quantidade de anúncios: ' + data.length);
+alert('Erro: ' + (error ? error.message : 'Nenhum'));
 
   if (!data || data.length === 0) {
     area.innerHTML = '<p>Nenhum anúncio publicado ainda.</p>';
