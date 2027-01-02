@@ -194,6 +194,7 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
     alert('Faça login novamente.');
     return;
   }
+alert('Descrição digitada: ' + document.getElementById('descricaoAnuncio').value);
 
   const { data: anunciante, error: erroAnunciante } = await supabaseClient
     .from('Anunciante gatas on')
@@ -227,7 +228,7 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
       'Status': 'Pendente',
       Anunciante_id: anunciante.id,
       user_id: user.id
-    });
+    })
 
   if (error) {
     alert('Anunciante salvo, mas houve erro na tabela Anúncio: ' + error.message);
