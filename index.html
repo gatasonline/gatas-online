@@ -195,23 +195,43 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
     return;
   }
 
-  const { error } = await supabaseClient
+  const { data: anunciante, error: erroAnunciante } = await supabaseClient
     .from('Anunciante gatas on')
     .insert({
       user_id: user.id,
       'Título': document.getElementById('tituloAnuncio').value,
       'Descrição': document.getElementById('descricaoAnuncio').value,
-'Cidade': document.getElementById('cidadeAnuncio').value,
+      'Cidade': document.getElementById('cidadeAnuncio').value,
       'Wattsapp': document.getElementById('whatsappAnuncio').value,
       'Fotos': '',
       'Planos': 'Básico',
       'Status': 'Pendente'
+    })
+    .select('id')
+    .single();
+
+  if (erroAnunciante) {
+    alert('Erro ao salvar anunciante: ' + erroAnunciante.message);
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('Anúncio')
+    .insert({
+      'Nome': document.getElementById('tituloAnuncio').value,
+      email: user.email,
+      wattsapp: document.getElementById('whatsappAnuncio').value,
+      cidade: document.getElementById('cidadeAnuncio').value,
+      plano: 'Básico',
+      status: 'Pendente',
+      Anunciante_id: anunciante.id,
+      user_id: user.id
     });
 
   if (error) {
-    alert('Erro ao salvar: ' + error.message);
+    alert('Anunciante salvo, mas houve erro na tabela Anúncio: ' + error.message);
   } else {
-    alert('Anúncio salvo com sucesso!');
+    alert('Anúncio salvo com sucesso nas duas tabelas!');
   }
 });
 </script>
