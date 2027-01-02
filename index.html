@@ -219,7 +219,7 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
     .from('Anúncio')
     .insert({
       'Nome': document.getElementById('tituloAnuncio').value,
-      email: user.email,
+      'Email': user.email,
       wattsapp: document.getElementById('whatsappAnuncio').value,
       'Cidade': document.getElementById('cidadeAnuncio').value,
       plano: 'Básico',
