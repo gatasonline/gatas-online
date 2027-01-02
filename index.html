@@ -240,7 +240,9 @@ async function carregarAnuncios() {
   const { data, error } = await supabaseClient
     .from('Anúncio')
     .select('*')
-    .eq('Status', 'Publicado');
+    const { data, error } = await supabaseClient
+  .from('Anúncio')
+  .select('*');
 
   const area = document.getElementById('anunciosPublicados');
 console.log('Anúncios encontrados:', data);
