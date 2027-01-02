@@ -243,6 +243,7 @@ async function carregarAnuncios() {
     .eq('Status', 'Publicado');
 
   const area = document.getElementById('anunciosPublicados');
+console.log('Anúncios encontrados:', data);
 
   if (error) {
     area.innerHTML = '<p>Erro ao carregar anúncios.</p>';
