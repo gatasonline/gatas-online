@@ -237,9 +237,6 @@ alert('Descrição digitada: ' + document.getElementById('descricaoAnuncio').val
   }
 });
 async function carregarAnuncios() {
-  const { data, error } = await supabaseClient
-    .from('Anúncio')
-    .select('*')
     const { data, error } = await supabaseClient
   .from('Anúncio')
   .select('*');
