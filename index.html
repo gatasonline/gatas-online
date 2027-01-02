@@ -234,6 +234,41 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
     alert('Anúncio salvo com sucesso nas duas tabelas!');
   }
 });
+async function carregarAnuncios() {
+  const { data, error } = await supabaseClient
+    .from('Anúncio')
+    .select('*')
+    .eq('Status', 'Publicado');
+
+  const area = document.getElementById('anunciosPublicados');
+
+  if (error) {
+    area.innerHTML = '<p>Erro ao carregar anúncios.</p>';
+    console.log(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    area.innerHTML = '<p>Nenhum anúncio publicado ainda.</p>';
+    return;
+  }
+
+  area.innerHTML = data.map(anuncio => `
+    <div class="plano">
+      <h3>${anuncio.Nome}</h3>
+      <p>${anuncio.Cidade}</p>
+      <p>${anuncio.Wattsapp}</p>
+    </div>
+  `).join('');
+}
+
+carregarAnuncios();
 </script>
+<section class="secao" id="listaAnuncios">
+  <h2>Anúncios</h2>
+  <div id="anunciosPublicados">
+    <p>Carregando anúncios...</p>
+  </div>
+</section>
 </body>
 </html>
