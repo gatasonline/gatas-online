@@ -218,6 +218,7 @@ document.getElementById('salvarAnuncio').addEventListener('click', async functio
   const { error } = await supabaseClient
     .from('Anúncio')
     .insert({
+'Descrição': document.getElementById('descricaoAnuncio').value,
       'Nome': document.getElementById('tituloAnuncio').value,
       'Email': user.email,
       'Wattsapp': document.getElementById('whatsappAnuncio').value,
@@ -253,13 +254,42 @@ async function carregarAnuncios() {
     return;
   }
 
-  area.innerHTML = data.map(anuncio => `
-    <div class="plano">
-      <h3>${anuncio.Nome}</h3>
-      <p>${anuncio.Cidade}</p>
-      <p>${anuncio.Wattsapp}</p>
-    </div>
-  `).join('');
+    area.replaceChildren();
+
+  data.forEach(anuncio => {
+    const card = document.createElement('div');
+    card.className = 'plano';
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = anuncio.Nome;
+
+    const cidade = document.createElement('p');
+    cidade.textContent = anuncio.Cidade;
+
+    const descricao = document.createElement('p');
+    descricao.textContent = anuncio.Descrição || '';
+
+    const botao = document.createElement('a');
+    let numero = String(anuncio.Wattsapp || '')
+      .replace(/\D/g, '');
+
+    if (numero.length === 10 || numero.length === 11) {
+      numero = '55' + numero;
+    }
+
+    botao.textContent = 'Chamar no WhatsApp';
+    botao.href = 'https://wa.me/' + numero;
+    botao.target = '_blank';
+    botao.rel = 'noopener noreferrer';
+
+    card.append(titulo, cidade, descricao);
+
+    if (numero) {
+      card.append(botao);
+    }
+
+    area.appendChild(card);
+  });
 }
 
 carregarAnuncios();
