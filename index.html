@@ -249,6 +249,7 @@ async function carregarAnuncios() {
     console.log(error);
     return;
   }
+console.log('Anúncios encontrados:', data);
 
   if (!data || data.length === 0) {
     area.innerHTML = '<p>Nenhum anúncio publicado ainda.</p>';
